@@ -1,0 +1,50 @@
+{
+  "name": "pi-image-context",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Sliding-window image context for pi: images leave the window already on disk, what stays behind is an immutable stub, and the provider prefix cache survives.",
+  "license": "MIT",
+  "author": "LiHtCocoa",
+  "keywords": [
+    "pi",
+    "pi-package",
+    "pi-extension",
+    "image",
+    "context",
+    "compaction",
+    "prompt-cache",
+    "pi-dcp"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LiHtCocoa/pi-image-context.git"
+  },
+  "homepage": "https://github.com/LiHtCocoa/pi-image-context#readme",
+  "bugs": {
+    "url": "https://github.com/LiHtCocoa/pi-image-context/issues"
+  },
+  "files": [
+    "src",
+    "docs",
+    "scripts/e2e-probe.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=spec \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.7.0",
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}
