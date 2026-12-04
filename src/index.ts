@@ -117,6 +117,9 @@ export function createImageContextExtension(pi: ExtensionAPI, deps: ImageContext
   });
 
   pi.on("tool_result", async (event, ctx) => {
+    // Nested results feed the script, not the transcript. Replacing their content
+    // invalidates structuredContent; only spill what the parent actually emits.
+    if ("parentToolCallId" in event && event.parentToolCallId) return undefined;
     const rt = runtime ?? (await bootstrap(ctx));
     if (!rt.config.enabled || !rt.config.sources.toolResult) return undefined;
     if (!hasImageBlock(event.content)) return undefined;
